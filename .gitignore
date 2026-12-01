@@ -1,0 +1,19 @@
+# model weights and checkpoints (these live on Hugging Face)
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+best_model/
+best-model-3-epoch-claude/
+flan_t5_corrected/
+
+# datasets (not redistributable)
+*.csv
+*.xlsx
+*.jsonl
+
+# partial run outputs and notebook junk
+*_partial.json
+.ipynb_checkpoints/
+__pycache__/
