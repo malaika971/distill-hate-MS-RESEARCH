@@ -101,14 +101,6 @@ The model outputs `(A) Hate.` or `(B) Not hate.` followed by three numbered reas
 - The dataset balancing script, the rationale-verification filter, the Jaccard diversity script and the synthetic-post prompt are not in this repository.
 - The thesis PDF and defense slides.
 
-## Limitations
-
-- 82.4% of the rationales are inherited from GPT-3.5-turbo (via HARE). Only 17.6% were generated with the open-source Mistral-7B pipeline.
-- Cross-dataset accuracy is much lower than in-domain (see above). The model is not validated for general-purpose moderation.
-- HateXScore's target-group lexicon misses some categories (for example age and some disabilities), and non-hate scores are capped at 0.500.
-- A small illustrative set of Pakistan-specific examples is not a benchmark. The model has not been evaluated on a held-out Pakistan-specific dataset.
-- This is a research prototype. It is not intended to be used as the sole basis for content removal decisions; a human reviewer should make the final call.
-
 ## Citation
 
 ```
