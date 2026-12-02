@@ -3,7 +3,9 @@
 **Chain-of-Thought Knowledge Distillation from LLMs to a Lightweight Language Model for Explainable Implicit Hate Speech Detection**
 
 MS thesis, Computational Sciences and Engineering, NUST SINES (2026)
-Author: Malaika Ahmed · Supervisor: Dr. Muhammad Shahzad
+
+Author: Malaika Ahmed
+
 Contact: malaika.ahmed012@gmail.com
 
 [Model weights on Hugging Face](https://huggingface.co/malaika971/distill-hate-flan-t5-base)
