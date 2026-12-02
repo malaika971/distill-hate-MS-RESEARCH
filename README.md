@@ -4,6 +4,7 @@
 
 MS thesis, Computational Sciences and Engineering, NUST SINES (2026)
 Author: Malaika Ahmed · Supervisor: Dr. Muhammad Shahzad
+Contact: malaika.ahmed012@gmail.com
 
 [Model weights on Hugging Face](https://huggingface.co/malaika971/distill-hate-flan-t5-base)
 
@@ -19,7 +20,7 @@ Most hate speech detectors either give only a label (fast, but no explanation) o
 
 Implicit hate carries no slur: the harm is in the implied meaning, which is why keyword filters miss it.
 
-![Implicit vs explicit hate](figures/slides/implicit_vs_explicit.png)
+<p align="center"><img src="figures/slides/implicit_vs_explicit.png" width="760" alt="Implicit vs explicit hate"></p>
 
 ## Dataset
 
@@ -28,9 +29,11 @@ Implicit hate carries no slur: the harm is in the implied meaning, which is why 
 
 Target groups follow the UN definition of hate speech:
 
-![Protected attributes](figures/slides/protected_attributes.png)
-
-<p align="center"><img src="figures/slides/target_groups_circle.png" width="320" alt="Target groups in the corpus"></p>
+<p align="center">
+  <img src="figures/slides/protected_attributes.png" width="380" alt="Protected attributes">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="figures/slides/target_groups_circle.png" width="300" alt="Target groups in the corpus">
+</p>
 
 ## Pipeline
 
@@ -55,6 +58,7 @@ Target groups follow the UN definition of hate speech:
 ![Comparison with HARE](figures/fig_5_2_hare_comparison.png)
 ![HateXScore: student vs teacher](figures/fig_5_3_hatexscore.png)
 ![Efficiency](figures/fig_5_4_efficiency.png)
+
 ### Cross-dataset generalization
 
 | Dataset | Accuracy |
@@ -120,6 +124,7 @@ The model outputs `(A) Hate.` or `(B) Not hate.` followed by three numbered reas
   title  = {Distill-Hate: Chain-of-Thought Knowledge Distillation From LLMs to
             Lightweight Language Model for Explainable Implicit Hate Speech Detection},
   author = {Ahmed, Malaika},
+  email  = {malaika.ahmed012@gmail.com},
   school = {National University of Sciences and Technology (NUST), School of
             Interdisciplinary Engineering and Sciences (SINES)},
   year   = {2026}
@@ -127,3 +132,5 @@ The model outputs `(A) Hate.` or `(B) Not hate.` followed by three numbered reas
 ```
 
 Built on prior work: HARE (Yang et al., 2023), HateXScore (Hu & Lee, 2026), IHC (ElSherief et al., 2021), ToxiGen (Hartvigsen et al., 2022), Ethos (Mollas et al., 2022).
+
+For questions or collaboration: malaika.ahmed012@gmail.com
