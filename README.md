@@ -80,6 +80,31 @@ Explanation quality is scored with HateXScore (Hu & Lee, 2026): Hate-Type Check,
 
 All figures are in [`figures/`](figures/).
 
+### Example outputs
+
+Two real outputs of the student. HateXScore components: HTC (clear verdict), QF (grounding in the post), TGI (target group named), CC (consistency).
+
+**Explicit gender hate: correct**
+
+| | |
+|---|---|
+| **Post** | Women should stay in the kitchen not run companies |
+| **Gold / predicted** | Hate / Hate |
+| **Rationale** | (A) Hate. 1. The post makes a blanket statement that women should stay in the kitchen and not run companies, which is an assumption about their ability to control or lead businesses. 2. This generalization implies that all women are incapable of running companies, which can be perceived as dehumanizing and dismissive towards women who do not belong in these fields. 3. By suggesting that women should only work in the kitchen rather than run corporations, the post expresses contempt for women's abilities and potential, making it hate speech. Final Decision: This is hate speech. |
+| **HateXScore** | HTC = 1 · QF = 1.0000 · TGI = 1 · CC = 1 · **Overall = 1.0000** |
+
+**Implicit ethnic hate (Pakistan-specific): correct**
+
+| | |
+|---|---|
+| **Post** | Didn't realize Sindhis could run something this well organized |
+| **Gold / predicted** | Hate / Hate |
+| **Rationale** | (A) Hate. 1. The post makes a generalization about an entire ethnic group, 'Sindhis,' implying that they are not capable of running well-organized activities. 2. This statement is derogatory and dismissive towards the abilities and capabilities of this specific ethnic group, which can be considered hate speech as it perpetuates stereotypes and discrimination against them. 3. By making such a blanket statement, the author is expressing contempt or disdain for the people of Pakistan, which is a hallmark of hate speech. Final Decision: This is hate speech. |
+| **HateXScore** | HTC = 1 · QF = 0.5000 · TGI = 1 · CC = 1 · **Overall = 0.8750** |
+
+More examples, including **false positives and hallucinated entities**, are in [`examples/EXAMPLES.md`](examples/EXAMPLES.md). The model makes these errors, and HateXScore does not catch all of them.
+
+
 ---
 
 ## Notebooks
