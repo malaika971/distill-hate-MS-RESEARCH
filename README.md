@@ -15,10 +15,22 @@ Author: Malaika Ahmed · Supervisor: Dr. Muhammad Shahzad
 
 Most hate speech detectors either give only a label (fast, but no explanation) or use large LLMs that explain themselves but are too costly to run on a small platform or NGO. Distill-Hate distills the reasoning of a large model into **Flan-T5-base (247.6M parameters)**, so one small model outputs the label **and** a 3-step explanation in a single pass.
 
+### Implicit vs. explicit hate
+
+Implicit hate carries no slur: the harm is in the implied meaning, which is why keyword filters miss it.
+
+![Implicit vs explicit hate](figures/slides/implicit_vs_explicit.png)
+
 ## Dataset
 
 ![Class balance](figures/fig_3_1_class_balance.png)
 ![Target groups](figures/fig_3_2_target_groups.png)
+
+Target groups follow the UN definition of hate speech:
+
+![Protected attributes](figures/slides/protected_attributes.png)
+
+<p align="center"><img src="figures/slides/target_groups_circle.png" width="320" alt="Target groups in the corpus"></p>
 
 ## Pipeline
 
