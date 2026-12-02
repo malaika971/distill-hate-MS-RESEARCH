@@ -132,12 +132,6 @@ Weights are hosted on Hugging Face, not in this repository:
 
 The model outputs `(A) Hate.` or `(B) Not hate.` followed by three numbered reasoning steps and a final decision.
 
-## Not included
-
-- **Datasets and rationale files.** IHC and the HARE rationales have their own licences and are not redistributed here. Obtain IHC from its authors, and ToxiGen, Ethos, HateXplain, DynaHate, HateCheck and SBIC from their official sources.
-- The dataset balancing script, the rationale-verification filter, the Jaccard diversity script and the synthetic-post prompt are not in this repository.
-- The thesis PDF and defense slides.
-
 ## Dataset access and citation
 
 The balanced corpus (IHC-Aug: 15,630 posts, 8 rationales per post) is **not distributed in this repository**.
