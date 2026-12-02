@@ -121,14 +121,6 @@ The balanced corpus (IHC-Aug: 15,630 posts, 8 rationales per post) is **not dist
 - **The parts built for this thesis** (the 2,723 added posts, their Mistral-7B rationales, and the balancing and verification procedure) may be shared on request, subject to the licences of the source datasets (ToxiGen, Ethos). Email malaika.ahmed012@gmail.com with your name, affiliation and intended use.
 - **Non-commercial research use only.** If you use this work, the model or any shared data, please cite this thesis (see below) and the source datasets: IHC, ToxiGen, Ethos and HARE.
 
-## Limitations
-
-- 82.4% of the rationales are inherited from GPT-3.5-turbo (via HARE). Only 17.6% were generated with the open-source Mistral-7B pipeline.
-- Cross-dataset accuracy is much lower than in-domain (see above). The model is not validated for general-purpose moderation.
-- HateXScore's target-group lexicon misses some categories (for example age and some disabilities), and non-hate scores are capped at 0.500.
-- A small illustrative set of Pakistan-specific examples is not a benchmark. The model has not been evaluated on a held-out Pakistan-specific dataset.
-- This is a research prototype. It is not intended to be used as the sole basis for content removal decisions; a human reviewer should make the final call.
-
 ## Citation
 
 ```
