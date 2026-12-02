@@ -41,22 +41,4 @@ Datasets are not redistributed here. Obtain them from their original authors and
 - Training: Implicit Hate Corpus (rationales from the HARE release, generated with GPT-3.5-turbo), ToxiGen, Ethos, and a small synthetic set
 - Cross-dataset evaluation: HateXplain, HateCheck, DynaHate, SBIC
 
-## Results
 
-### Dataset
-![Class balance](figures/fig_3_1_class_balance.png)
-![Target groups](figures/fig_3_2_target_groups.png)
-
-### Method
-![Pipeline](figures/fig_4_1_pipeline.png)
-![Training and validation loss](figures/fig_4_2_train_val_loss.png)
-![Validation accuracy and F1](figures/fig_4_3_val_acc_f1.png)
-
-### Evaluation
-![Confusion matrix](figures/fig_5_1_confusion_matrix.png)
-![Comparison with HARE](figures/fig_5_2_hare_comparison.png)
-![HateXScore](figures/fig_5_3_hatexscore.png)
-![Efficiency](figures/fig_5_4_efficiency.png)
-![Cross-dataset results](figures/fig_5_5_cross_dataset.png)
-
-Figures are from the thesis *Distill-Hate* (M. Ahmed, NUST SINES, 2026).
