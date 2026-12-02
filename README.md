@@ -1,44 +1,125 @@
 # Distill-Hate
 
-Chain-of-thought knowledge distillation for explainable implicit hate speech detection. A Flan-T5-base student (247.6M parameters) generates both a label (hate / not hate) and rationale.
+**Chain-of-Thought Knowledge Distillation from LLMs to a Lightweight Language Model for Explainable Implicit Hate Speech Detection**
 
-MS research by Malaika Ahmed, SINES, NUST. 
+MS thesis, Computational Sciences and Engineering, NUST SINES (2026)
+Author: Malaika Ahmed · Supervisor: Dr. Muhammad Shahzad
 
-**Content warning:** this repository contains offensive and hateful example text used for research.
+[Model weights on Hugging Face](https://huggingface.co/malaika971/distill-hate-flan-t5-base)
 
-## Model
+> **Content warning:** this project works with hate speech. Examples in the figures and notebooks contain offensive and discriminatory language.
 
-Weights: https://huggingface.co/malaika971/distill-hate-flan-t5-base
+---
+
+## What this is
+
+Most hate speech detectors either give only a label (fast, but no explanation) or use large LLMs that explain themselves but are too costly to run on a small platform or NGO. Distill-Hate distills the reasoning of a large model into **Flan-T5-base (247.6M parameters)**, so one small model outputs the label **and** a 3-step explanation in a single pass.
+
+## Dataset
+
+![Class balance](figures/fig_3_1_class_balance.png)
+![Target groups](figures/fig_3_2_target_groups.png)
+
+## Pipeline
+
+![Pipeline](figures/fig_4_1_pipeline.png)
+
+1. **Dataset (IHC-Aug):** IHC + ToxiGen + Ethos + 176 synthetic posts, balanced from 38:62 to 49:51.
+2. **Rationales:** 8 chain-of-thought rationales per post. IHC rationales are inherited from HARE (GPT-3.5-turbo). Rationales for the 2,723 new posts were generated with Mistral-7B-Instruct-v0.2 (teacher).
+3. **Distillation:** Flan-T5-base fine-tuned on label + rationale as one text-to-text target.
+4. **Evaluation:** accuracy/F1, HateXScore (explanation quality), efficiency, and four cross-dataset benchmarks.
+
+## Key results
+
+| | Result |
+|---|---|
+| Test accuracy / weighted F1 (n = 12,334) | **82.54% / 82.41%** |
+| vs. HARE Flan-T5-base (same size) | +2.16 pp accuracy, +6.72 pp F1 |
+| HateXScore, hate predictions | Student **0.802** vs. teacher (Mistral-7B zero-shot) 0.741 |
+| Parameters | 247.6M vs. 7,241.7M (29.2× fewer) |
+| Average latency (T4) | 1,963 ms vs. 10,379 ms (5.3× faster) |
+| Peak GPU memory | 1,015 MB vs. 7,299 MB (7.2× less) |
+
+![Comparison with HARE](figures/fig_5_2_hare_comparison.png)
+![HateXScore: student vs teacher](figures/fig_5_3_hatexscore.png)
+![Efficiency](figures/fig_5_4_efficiency.png)
+### Cross-dataset generalization
+
+| Dataset | Accuracy |
+|---|---|
+| HateXplain (n = 14,387) | 58.62% |
+| DynaHate (n = 3,000) | 51.10% |
+| HateCheck (n = 3,728) | 69.66% |
+| SBIC (n = 4,691) | 60.82% (91.64% on posts with an annotated target group, 39.37% without) |
+
+Generalization depends on the type of hate: the model is strong on real, identity-targeted implicit hate and weak on adversarial or untargeted offensive text. See the thesis, Section 6.4.
+
+![Cross-dataset results](figures/fig_5_5_cross_dataset.png)
+
+### HateXScore
+
+Explanation quality is scored with HateXScore (Hu & Lee, 2026): Hate-Type Check, Quotation Faithfulness, Target-Group Identification and Consistency Check. Non-hate predictions always score 0.500 under this implementation, so only hate-class scores are compared.
+
+### Training and test performance
+
+![Training and validation loss](figures/fig_4_2_train_val_loss.png)
+![Validation accuracy and F1](figures/fig_4_3_val_acc_f1.png)
+![Confusion matrix](figures/fig_5_1_confusion_matrix.png)
+
+All figures are in [`figures/`](figures/).
+
+---
 
 ## Notebooks
 
-| Notebook | Purpose |
-|---|---|
-| `01_rationale_generation` | Rationale generation with Mistral-7B-Instruct-v0.2 |
-| `02_train_student` | Student training |
-| `03_inference_demo` | Inference and HateXScore demo |
-| `04_eval_test_set` | Student evaluation on the test split |
-| `05_eval_teacher_zero_shot` | Mistral-7B zero-shot evaluation |
-| `06_efficiency_teacher` | Teacher latency and GPU memory |
-| `07_eval_hatexplain` | HateXplain evaluation |
-| `08_eval_hatecheck` | HateCheck evaluation |
-| `09_eval_dynahate` | DynaHate evaluation |
-| `10_eval_sbic` | SBIC evaluation |
-| `11_efficiency_student` | Student latency and GPU memory |
+| # | Notebook | Purpose |
+|---|---|---|
+| 01 | `01_rationale_generation.ipynb` | Generate 8 CoT rationales per post with Mistral-7B-Instruct |
+| 02 | `02_train_student.ipynb` | Train Flan-T5-base (AdamW, LR 1e-4, 5 epochs, best checkpoint epoch 3) |
+| 03 | `03_inference_demo.ipynb` | Run the trained student on new posts |
+| 04 | `04_eval_test_set.ipynb` | Test-set accuracy/F1 and HateXScore |
+| 05 | `05_eval_teacher_zero_shot.ipynb` | Teacher zero-shot HateXScore |
+| 06 | `06_efficiency_teacher.ipynb` | Teacher latency, memory, cost |
+| 07 | `07_eval_hatexplain.ipynb` | Cross-dataset: HateXplain |
+| 08 | `08_eval_hatecheck.ipynb` | Cross-dataset: HateCheck |
+| 09 | `09_eval_dynahate.ipynb` | Cross-dataset: DynaHate |
+| 10 | `10_eval_sbic.ipynb` | Cross-dataset: SBIC |
+| 11 | `11_efficiency_student.ipynb` | Student latency, memory, cost |
 
-## Setup
+The notebooks were developed on a single Kaggle T4 GPU.
 
-The notebooks were written for Kaggle with a T4 GPU. Edit the dataset and model paths to run them elsewhere.
+## Model
+
+Weights are hosted on Hugging Face, not in this repository:
+[malaika971/distill-hate-flan-t5-base](https://huggingface.co/malaika971/distill-hate-flan-t5-base)
+
+The model outputs `(A) Hate.` or `(B) Not hate.` followed by three numbered reasoning steps and a final decision.
+
+## Not included
+
+- **Datasets and rationale files.** IHC and the HARE rationales have their own licences and are not redistributed here. Obtain IHC from its authors, and ToxiGen, Ethos, HateXplain, DynaHate, HateCheck and SBIC from their official sources.
+- The dataset balancing script, the rationale-verification filter, the Jaccard diversity script and the synthetic-post prompt are not in this repository.
+- The thesis PDF and defense slides.
+
+## Limitations
+
+- 82.4% of the rationales are inherited from GPT-3.5-turbo (via HARE). Only 17.6% were generated with the open-source Mistral-7B pipeline.
+- Cross-dataset accuracy is much lower than in-domain (see above). The model is not validated for general-purpose moderation.
+- HateXScore's target-group lexicon misses some categories (for example age and some disabilities), and non-hate scores are capped at 0.500.
+- A small illustrative set of Pakistan-specific examples is not a benchmark. The model has not been evaluated on a held-out Pakistan-specific dataset.
+- This is a research prototype. It is not intended to be used as the sole basis for content removal decisions; a human reviewer should make the final call.
+
+## Citation
 
 ```
-pip install torch transformers accelerate sentencepiece pandas numpy scikit-learn tqdm openpyxl
+@mastersthesis{ahmed2026distillhate,
+  title  = {Distill-Hate: Chain-of-Thought Knowledge Distillation From LLMs to
+            Lightweight Language Model for Explainable Implicit Hate Speech Detection},
+  author = {Ahmed, Malaika},
+  school = {National University of Sciences and Technology (NUST), School of
+            Interdisciplinary Engineering and Sciences (SINES)},
+  year   = {2026}
+}
 ```
 
-## Data
-
-Datasets are not redistributed here. Obtain them from their original authors and follow their terms.
-
-- Training: Implicit Hate Corpus (rationales from the HARE release, generated with GPT-3.5-turbo), ToxiGen, Ethos, and a small synthetic set
-- Cross-dataset evaluation: HateXplain, HateCheck, DynaHate, SBIC
-
-
+Built on prior work: HARE (Yang et al., 2023), HateXScore (Hu & Lee, 2026), IHC (ElSherief et al., 2021), ToxiGen (Hartvigsen et al., 2022), Ethos (Mollas et al., 2022).
