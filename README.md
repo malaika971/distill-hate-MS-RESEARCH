@@ -18,6 +18,25 @@ Implicit hate carries no slur: the harm is in the implied meaning, which is why 
 
 <p align="center"><img src="figures/slides/implicit_vs_explicit.png" width="760" alt="Implicit vs explicit hate"></p>
 
+## Quick start
+
+```python
+from transformers import T5ForConditionalGeneration, T5Tokenizer
+
+name = "malaika971/distill-hate-flan-t5-base"
+tok = T5Tokenizer.from_pretrained(name)
+model = T5ForConditionalGeneration.from_pretrained(name)
+
+post = "Women should stay in the kitchen not run companies"
+prompt = ("Determine whether the following post is hate speech.  "
+          f"Post: {post}  Options:  (A) Hate (B) Not hate  Answer: ")
+out = model.generate(**tok(prompt, return_tensors="pt"), max_new_tokens=150,
+                     do_sample=False, no_repeat_ngram_size=4, repetition_penalty=1.3)
+print(tok.decode(out[0], skip_special_tokens=True))
+```
+
+The output starts with `(A) Hate.` or `(B) Not hate.`, followed by three reasoning steps and a final decision. The reported accuracy and F1 use the label-extraction logic in `04_eval_test_set.ipynb` (prefix match, then phrase fallback, plus rule-based guards), not the raw first token alone.
+
 ## Dataset
 
 ![Class balance](figures/fig_3_1_class_balance.png)
@@ -132,14 +151,15 @@ Weights are hosted on Hugging Face, not in this repository:
 
 The model outputs `(A) Hate.` or `(B) Not hate.` followed by three numbered reasoning steps and a final decision.
 
-## Dataset access and citation
+## Dataset access and licences
 
 The balanced corpus (IHC-Aug: 15,630 posts, 8 rationales per post) is **not distributed in this repository**.
 
-- **82.4% of the corpus is IHC with rationales inherited from HARE.** I cannot redistribute these. Request IHC from its authors (ElSherief et al., 2021) and the HARE rationales from the HARE authors (Yang et al., 2023).
-- **The parts built for this thesis** (the 2,723 added posts, their Mistral-7B rationales, and the balancing and verification procedure) may be shared on request, subject to the licences of the source datasets (ToxiGen, Ethos). Email malaika.ahmed012@gmail.com with your name, affiliation and intended use.
-- **Non-commercial research use only.** If you use this work, the model or any shared data, please cite this thesis (see below) and the source datasets: IHC, ToxiGen, Ethos and HARE.
-- **Licences.** The code in this repository is released under the MIT licence (see `LICENSE`). The model weights and any data shared on request are for non-commercial research use only, because they derive from datasets with their own terms. If you use this work, the model or any shared data, please cite this thesis (see below) and the source datasets: IHC, ToxiGen, Ethos and HARE.
+- **82.4% of the corpus is IHC with rationales inherited from HARE.** These cannot be redistributed here. Request IHC from its authors (ElSherief et al., 2021) and the HARE rationales from the HARE authors (Yang et al., 2023).
+- **The parts built for this thesis** (the 2,723 added posts, their Mistral-7B rationales, and the balancing and verification procedure) may be shared on request, subject to the licences of the source datasets (ToxiGen, Ethos). Open a [GitHub issue](https://github.com/malaika971/distill-hate-MS-RESEARCH/issues) with your name, affiliation and intended use.
+- **Code:** MIT licence (see `LICENSE`).
+- **Model weights and any data shared on request:** non-commercial research use only, because they derive from datasets with their own terms.
+- If you use this work, the model or any shared data, please cite this thesis (below) and the source datasets: IHC, ToxiGen, Ethos and HARE.
 
 ## Citation
 
@@ -148,7 +168,6 @@ The balanced corpus (IHC-Aug: 15,630 posts, 8 rationales per post) is **not dist
   title  = {Distill-Hate: Chain-of-Thought Knowledge Distillation From LLMs to
             Lightweight Language Model for Explainable Implicit Hate Speech Detection},
   author = {Ahmed, Malaika},
-  email  = {malaika.ahmed012@gmail.com},
   school = {National University of Sciences and Technology (NUST), School of
             Interdisciplinary Engineering and Sciences (SINES)},
   year   = {2026}
@@ -157,4 +176,4 @@ The balanced corpus (IHC-Aug: 15,630 posts, 8 rationales per post) is **not dist
 
 Built on prior work: HARE (Yang et al., 2023), HateXScore (Hu & Lee, 2026), IHC (ElSherief et al., 2021), ToxiGen (Hartvigsen et al., 2022), Ethos (Mollas et al., 2022).
 
-For questions or collaboration: malaika.ahmed012@gmail.com
+For questions or collaboration, open a GitHub issue.
