@@ -139,6 +139,7 @@ The balanced corpus (IHC-Aug: 15,630 posts, 8 rationales per post) is **not dist
 - **82.4% of the corpus is IHC with rationales inherited from HARE.** I cannot redistribute these. Request IHC from its authors (ElSherief et al., 2021) and the HARE rationales from the HARE authors (Yang et al., 2023).
 - **The parts built for this thesis** (the 2,723 added posts, their Mistral-7B rationales, and the balancing and verification procedure) may be shared on request, subject to the licences of the source datasets (ToxiGen, Ethos). Email malaika.ahmed012@gmail.com with your name, affiliation and intended use.
 - **Non-commercial research use only.** If you use this work, the model or any shared data, please cite this thesis (see below) and the source datasets: IHC, ToxiGen, Ethos and HARE.
+- **Licences.** The code in this repository is released under the MIT licence (see `LICENSE`). The model weights and any data shared on request are for non-commercial research use only, because they derive from datasets with their own terms. If you use this work, the model or any shared data, please cite this thesis (see below) and the source datasets: IHC, ToxiGen, Ethos and HARE.
 
 ## Citation
 
