@@ -2,6 +2,8 @@
 
 **Chain-of-Thought Knowledge Distillation from LLMs to a Lightweight Language Model for Explainable Implicit Hate Speech Detection**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24772505.svg)](https://doi.org/10.5281/zenodo.24772505)
+
 [Model weights on Hugging Face](https://huggingface.co/malaika971/distill-hate-flan-t5-base)
 
 > **Content warning:** this project works with hate speech. Examples in the figures and notebooks contain offensive and discriminatory language.
