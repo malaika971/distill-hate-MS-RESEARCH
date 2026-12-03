@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software or model, please cite it as below."
+title: "Distill-Hate: Chain-of-Thought Knowledge Distillation from LLMs to a Lightweight Language Model for Explainable Implicit Hate Speech Detection"
+type: software
+authors:
+  - family-names: "Ahmed"
+    given-names: "Malaika"
+    affiliation: "School of Interdisciplinary Engineering and Sciences (SINES), National University of Sciences and Technology (NUST)"
+repository-code: "https://github.com/malaika971/distill-hate-MS-RESEARCH"
+url: "https://huggingface.co/malaika971/distill-hate-flan-t5-base"
+license: MIT
+date-released: 2026-12-03
