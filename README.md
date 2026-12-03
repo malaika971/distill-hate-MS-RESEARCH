@@ -175,4 +175,4 @@ The balanced corpus (IHC-Aug: 15,630 posts, 8 rationales per post) is **not dist
 
 Built on prior work: HARE (Yang et al., 2023), HateXScore (Hu & Lee, 2026), IHC (ElSherief et al., 2021), ToxiGen (Hartvigsen et al., 2022), Ethos (Mollas et al., 2022).
 
-For questions or collaboration, open a GitHub issue.
+For questions or collaboration,contact malaika.ahmed012@gmail.com
