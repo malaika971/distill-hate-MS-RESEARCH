@@ -95,7 +95,6 @@ Explanation quality is scored with HateXScore (Hu & Lee, 2026): Hate-Type Check,
 
 ![Training and validation loss](figures/fig_4_2_train_val_loss.png)
 ![Validation accuracy and F1](figures/fig_4_3_val_acc_f1.png)
-![Confusion matrix](figures/fig_5_1_confusion_matrix.png)
 
 All figures are in [`figures/`](figures/).
 
